@@ -2,45 +2,359 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Balesh Ki Website</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background: linear-gradient(135deg, #141e30, #243b55);
-            color: white;
-            padding: 60px 15px;
-        }
-        h1 {
-            color: #ffdd00;
-            font-size: 32px;
-        }
-        p {
-            font-size: 18px;
-        }
-        button {
-            padding: 15px 25px;
-            background: #00c853;
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="Balesh Saxena का personal portfolio — content creation, website learning और HTML5 game projects.">
+  <title>Balesh Saxena | Content Creator</title>
+  <style>
+    :root {
+      --bg: #080c16;
+      --surface: #101827;
+      --surface-2: #141f31;
+      --text: #f4f6fb;
+      --muted: #aab4c6;
+      --gold: #e8bd68;
+      --gold-light: #ffe0a0;
+      --line: rgba(255,255,255,.10);
+      --shadow: 0 22px 70px rgba(0,0,0,.32);
+      --radius: 22px;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0; color: var(--text);
+      background:
+        radial-gradient(circle at 85% 5%, rgba(73,105,160,.18), transparent 28rem),
+        radial-gradient(circle at 5% 35%, rgba(232,189,104,.08), transparent 24rem),
+        var(--bg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8,12,22,.84); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; font-size: 1.12rem; letter-spacing: .2px; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: .94rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold-light); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: var(--surface);
+      color: var(--text); border-radius: 12px; padding: 9px 12px; cursor: pointer;
+    }
+    .hero { padding: 104px 0 86px; min-height: 620px; display: grid; align-items: center; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 56px; }
+    .eyebrow { color: var(--gold); font-size: .82rem; font-weight: 750; letter-spacing: .17em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); line-height: 1.04; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.12rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      border-radius: 999px; padding: 13px 21px; font-weight: 750;
+      border: 1px solid var(--line); transition: transform .2s, background .2s, border-color .2s;
+      cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #17120a; border-color: transparent; }
+    .btn-secondary { background: rgba(255,255,255,.035); color: var(--text); }
+    .hero-card {
+      position: relative; min-height: 350px; display: grid; place-items: center;
+      border: 1px solid rgba(232,189,104,.28); border-radius: 32px;
+      background: linear-gradient(145deg, rgba(232,189,104,.12), rgba(20,31,49,.9) 48%, rgba(12,18,31,.95));
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .hero-card::before, .hero-card::after {
+      content: ""; position: absolute; border: 1px solid rgba(232,189,104,.22); border-radius: 50%;
+      width: 260px; height: 260px;
+    }
+    .hero-card::after { width: 330px; height: 330px; }
+    .avatar {
+      position: relative; z-index: 1; width: 150px; height: 150px; border-radius: 50%;
+      display: grid; place-items: center; color: #17120a; font-size: 3rem; font-weight: 900;
+      background: linear-gradient(145deg, #ffe6b0, #c99543); box-shadow: 0 0 70px rgba(232,189,104,.22);
+    }
+    .hero-card-note { position: absolute; z-index: 2; bottom: 28px; color: var(--muted); font-size: .9rem; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .section-head h2 { margin: 8px 0 10px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .panel, .skill-card, .project-card, .contact-card {
+      background: linear-gradient(145deg, rgba(20,31,49,.92), rgba(13,20,34,.94));
+      border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 14px 40px rgba(0,0,0,.15);
+    }
+    .panel { padding: 28px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .fact { padding: 18px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+    .fact strong { display: block; color: var(--gold); font-size: 1.1rem; }
+    .fact span { color: var(--muted); font-size: .88rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .skill-card { padding: 22px; }
+    .skill-icon { color: var(--gold); font-size: 1.5rem; }
+    .skill-card h3 { margin: 12px 0 5px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card { overflow: hidden; }
+    .project-art {
+      min-height: 155px; display: grid; place-items: center; font-size: 2.5rem;
+      color: var(--gold); background:
+        radial-gradient(circle at 30% 20%, rgba(232,189,104,.2), transparent 45%),
+        linear-gradient(135deg, #17243a, #0b1120);
+      border-bottom: 1px solid var(--line);
+    }
+    .project-body { padding: 22px; }
+    .project-body h3 { margin: 0 0 8px; }
+    .project-body p { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+    .project-link { color: var(--gold-light); font-weight: 700; font-size: .9rem; }
+    .project-link:hover { text-decoration: underline; }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 20px; }
+    .contact-card { padding: 26px; }
+    .contact-card p { color: var(--muted); }
+    .contact-item { padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+    .contact-item strong { color: var(--text); display: block; }
+    form { display: grid; gap: 13px; }
+    label { font-size: .9rem; color: var(--muted); }
+    input, textarea {
+      width: 100%; margin-top: 6px; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: #0a1120; color: var(--text); outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(232,189,104,.1); }
+    textarea { min-height: 125px; resize: vertical; }
+    .form-note { color: var(--muted); font-size: .82rem; margin: 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .9rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .gold { color: var(--gold); }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 76px 0 60px; }
+      .hero-card { min-height: 270px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .projects-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        padding: 18px 22px 22px; background: #0b1220; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 15px;
+      }
+      .nav-links.open { display: flex; }
+      .hero { min-height: auto; padding: 68px 0 48px; }
+      h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+      .hero-copy { font-size: 1rem; }
+      section { padding: 60px 0; }
+      .about-grid, .contact-grid, .projects-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
+      .skill-card { padding: 17px; }
+      .facts { gap: 10px; }
+      .panel, .contact-card { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Balesh Saxena home">BALESH<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="मेन्यू खोलें" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="मुख्य नेविगेशन">
+        <a href="#home">होम</a>
+        <a href="#about">मेरे बारे में</a>
+        <a href="#skills">स्किल्स</a>
+        <a href="#projects">प्रोजेक्ट्स</a>
+        <a href="#contact">संपर्क</a>
+      </nav>
+    </div>
+  </header>
 
-    <h1>Welcome to Balesh Ki Website</h1>
-    <h2>मेरी वेबसाइट में आपका स्वागत है!</h2>
-    <p>यह मेरी पहली पर्सनल वेबसाइट है।</p>
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">नमस्ते, मेरी वेबसाइट पर आपका स्वागत है</div>
+          <h1>मैं हूँ <span>Balesh Saxena</span></h1>
+          <h2 style="font-size:clamp(1.25rem,3vw,1.8rem);margin:0 0 12px;">Content Creator & Digital Creator</h2>
+          <p class="hero-copy">मैं नई वेबसाइट और HTML5 गेम बनाना सीख रहा हूँ। मुझे नए आइडिया पर काम करना, डिजिटल कंटेंट बनाना और हर दिन कुछ नया सीखना पसंद है।</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">मेरे प्रोजेक्ट देखें <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-secondary" href="#contact">संपर्क करें</a>
+          </div>
+        </div>
+        <div class="hero-card reveal" aria-label="Balesh Saxena initials">
+          <div class="avatar">BS</div>
+          <div class="hero-card-note">Create • Learn • Build</div>
+        </div>
+      </div>
+    </section>
 
-    <button onclick="alert('धन्यवाद! मेरी वेबसाइट पर आने के लिए।')">
-        यहाँ क्लिक करें
-    </button>
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">मेरे बारे में</div>
+          <h2>सीखना, बनाना और आगे बढ़ना।</h2>
+          <p>यह मेरी डिजिटल दुनिया है, जहाँ मैं अपनी सीख, क्रिएटिव काम और आने वाले प्रोजेक्ट साझा करूँगा।</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel reveal">
+            <p>मेरा नाम <strong class="gold">Balesh Saxena</strong> है। मैं एक शुरुआती Content Creator हूँ और वेबसाइट डेवलपमेंट तथा HTML5 गेम बनाना सीख रहा हूँ। मेरा लक्ष्य अपने आइडिया को छोटे-छोटे डिजिटल प्रोजेक्ट्स में बदलना और अपने काम को लगातार बेहतर बनाना है।</p>
+          </div>
+          <div class="facts reveal">
+            <div class="fact"><strong>Content</strong><span>क्रिएटिव डिजिटल कंटेंट</span></div>
+            <div class="fact"><strong>Web</strong><span>वेबसाइट बनाना सीखना</span></div>
+            <div class="fact"><strong>HTML5</strong><span>गेम डेवलपमेंट की शुरुआत</span></div>
+            <div class="fact"><strong>Learning</strong><span>हर दिन नया कौशल</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">मेरी स्किल्स</div>
+          <h2>जिन चीज़ों पर मैं काम कर रहा हूँ</h2>
+          <p>ये मेरी वर्तमान सीखने की दिशाएँ हैं। अनुभव और प्रोजेक्ट बढ़ने के साथ इस सेक्शन को अपडेट किया जाएगा।</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><div class="skill-icon">✦</div><h3>Content Creation</h3><p>आइडिया, स्क्रिप्ट और डिजिटल कंटेंट।</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">⌘</div><h3>HTML & CSS</h3><p>वेबसाइट का स्ट्रक्चर और डिजाइन।</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">⚡</div><h3>JavaScript</h3><p>वेबसाइट में इंटरैक्टिव फीचर्स।</p></article>
+          <article class="skill-card reveal"><div class="skill-icon">🎮</div><h3>HTML5 Games</h3><p>ब्राउज़र में चलने वाले गेम बनाना।</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">मेरे प्रोजेक्ट्स</div>
+          <h2>काम और प्रयोग</h2>
+          <p>यहाँ मेरे बनाए हुए प्रोजेक्ट्स के लिंक जोड़े जाएँगे। अभी कुछ जगहें उदाहरण के तौर पर रखी गई हैं।</p>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-art">🌐</div>
+            <div class="project-body"><h3>Personal Website</h3><p>यह पोर्टफोलियो वेबसाइट HTML और CSS से बनाई गई है।</p><a class="project-link" href="#home">वर्तमान वेबसाइट ↗</a></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art">🎮</div>
+            <div class="project-body"><h3>HTML5 Game</h3><p>मेरा गेम प्रोजेक्ट — लिंक तैयार होने पर यहाँ जोड़ा जाएगा।</p><span class="project-link">जल्द आ रहा है</span></div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-art">💡</div>
+            <div class="project-body"><h3>Creative Content</h3><p>मेरे डिजिटल कंटेंट और क्रिएटिव प्रयोगों का कलेक्शन।</p><span class="project-link">जल्द आ रहा है</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">संपर्क करें</div>
+          <h2>चलिए, बात करते हैं।</h2>
+          <p>किसी आइडिया, सहयोग या प्रोजेक्ट के बारे में संदेश भेजें।</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card reveal">
+            <h3>Contact Details</h3>
+            <p>अपने सही संपर्क विवरण यहाँ अपडेट करें, ताकि लोग आपसे आसानी से जुड़ सकें।</p>
+            <div class="contact-item"><strong>नाम</strong>Balesh Saxena</div>
+            <div class="contact-item"><strong>काम</strong>Content Creator</div>
+            <div class="contact-item"><strong>ईमेल</strong>अपना ईमेल नीचे कोड में जोड़ें</div>
+          </div>
+          <div class="contact-card reveal">
+            <form id="contactForm">
+              <label>आपका नाम<input id="senderName" name="name" type="text" placeholder="अपना नाम लिखें" required></label>
+              <label>आपका ईमेल<input id="senderEmail" name="email" type="email" placeholder="name@example.com" required></label>
+              <label>आपका संदेश<textarea id="senderMessage" name="message" placeholder="अपना संदेश लिखें..." required></textarea></label>
+              <button class="btn btn-primary" type="submit">ईमेल से संदेश भेजें ↗</button>
+              <p class="form-note" id="formNote">यह फॉर्म आपके ईमेल ऐप में संदेश तैयार करेगा। इसके लिए नीचे JavaScript में अपना ईमेल पता डालें।</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Balesh Saxena. सभी अधिकार सुरक्षित।</span>
+      <span>Made with <span class="gold">♥</span> and curiosity.</span>
+    </div>
+  </footer>
+
+  <script>
+    // यहाँ अपना असली ईमेल पता डालें, ताकि Contact Form काम करे।
+    const OWNER_EMAIL = "your-email@example.com";
+
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "मेन्यू बंद करें" : "मेन्यू खोलें");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const revealItems = document.querySelectorAll(".reveal");
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach(item => observer.observe(item));
+    } else {
+      revealItems.forEach(item => item.classList.add("visible"));
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const note = document.getElementById("formNote");
+      if (OWNER_EMAIL === "your-email@example.com") {
+        note.textContent = "पहले JavaScript में OWNER_EMAIL की जगह अपना ईमेल पता लिखें।";
+        return;
+      }
+      const name = document.getElementById("senderName").value.trim();
+      const email = document.getElementById("senderEmail").value.trim();
+      const message = document.getElementById("senderMessage").value.trim();
+      const subject = encodeURIComponent("Portfolio Website से संदेश — " + name);
+      const body = encodeURIComponent("नाम: " + name + "\nईमेल: " + email + "\n\nसंदेश:\n" + message);
+      window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+      note.textContent = "आपका ईमेल ऐप खुलना चाहिए। वहाँ संदेश जाँचकर भेजें।";
+    });
+  </script>
 </body>
 </html>
+
